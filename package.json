@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.19.3",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "rcedit": "5.0.2"
+  }
+}

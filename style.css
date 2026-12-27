@@ -1,0 +1,39 @@
+*{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;background:#111713;color:#f7f5ef;font:14px system-ui,Segoe UI,sans-serif;overflow:hidden} button,input,select{font:inherit} button{cursor:pointer;color:inherit;background:#262b28;border:1px solid #ffffff25;border-radius:6px;padding:9px 13px;text-align:left} button:hover,button:focus-visible{border-color:#ff9e59;background:#363d37} button:disabled{opacity:.45;cursor:default} .accent{background:#ff9350;color:#231708;font-weight:800} .accent:hover{background:#ffb079} canvas{display:block} #world{position:fixed;inset:0} #menu{position:fixed;inset:0;background:linear-gradient(90deg,#111512f5 0%,#111512dc 25%,#13171430 67%,transparent);padding:clamp(35px,8vh,100px) 7vw;overflow:auto} h1{font-size:clamp(50px,8vw,112px);line-height:.85;letter-spacing:-.08em;margin:19px 0 30px;font-weight:900} em{font-style:normal;color:#ff9350} .eyebrow{letter-spacing:.2em;color:#ffb585;font-size:12px;font-weight:700} nav{display:grid;gap:6px;width:min(280px,90vw)} #boot{max-width:310px;color:#ddd9cc} #hud{position:fixed;inset:0;pointer-events:none} #hud button,#panel{pointer-events:auto} #keys,#clock,#stats,#perf,#golf,#panel{background:#151a17ed;border:1px solid #ffffff24;border-radius:8px;padding:12px;box-shadow:0 12px 30px #0003} #keys{position:absolute;top:15px;left:15px;width:185px;font-size:12px} #keys b{letter-spacing:.14em;color:#b9c3b9} #keylist div{display:flex;justify-content:space-between;margin-top:3px} kbd{color:#ffac72} #clock,#stats{position:absolute;right:15px;white-space:pre-line} #clock{top:15px} #stats{bottom:65px} #map{position:absolute;left:15px;bottom:65px;border:2px solid #ffffff55;border-radius:50%;background:#151a17} #bar{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:5px;width:max-content;max-width:100%;flex-wrap:wrap;justify-content:center} #status,#golf,#aim{position:absolute;left:50%;transform:translateX(-50%);text-align:center} #status{bottom:25px;text-shadow:0 1px 5px #000;font-weight:700;max-width:45vw} #golf{top:15px} #aim{top:49%;font-size:24px;text-shadow:0 1px 4px #000} #perf{position:absolute;right:15px;bottom:100px;white-space:pre-line} #panel{position:fixed;left:15px;top:64px;width:min(305px,90vw);max-height:calc(100vh - 260px);overflow:auto} #menu:not([hidden])~#panel{top:8vh;max-height:84vh} #panel h2{margin:0 0 12px;font-size:19px} #panel label{display:grid;gap:3px;margin:9px 0} #panel input,#panel select{background:#262b28;color:#fff;border:1px solid #666;padding:6px;border-radius:4px;width:100%} #panel button{margin:3px 4px 3px 0} #panel p{line-height:1.45;color:#d4d7cf} .row{display:flex;gap:6px} .row>*{flex:1;min-width:0} progress{accent-color:#ff9350} @media(max-height:700px){#keys{max-height:38vh;overflow:hidden}#map{width:115px;height:115px}#panel{max-height:calc(100vh - 180px)}}#open-menu{position:absolute;top:15px;left:15px;display:flex;align-items:center;gap:8px;background:#151a17ed;border-color:#ffffff30;font-weight:650}
+#panel{max-height:calc(100vh - 90px);width:min(310px,90vw);border-top:2px solid #ff9350}
+#panel.game-menu button{display:block;width:100%;margin:5px 0}
+#panel button[aria-pressed=true]{border-color:#ff9350;color:#ffb585}
+#build-hint{position:absolute;bottom:51px;left:50%;transform:translateX(-50%);background:#151a17e8;color:#ffc292;border-radius:20px;padding:5px 12px}
+#map-shell.expanded{position:absolute;right:18px;top:66px;background:#151a17ed;padding:9px;border:1px solid #ffffff25;border-radius:12px}
+#map-shell #map{position:static;width:min(34vw,285px);height:auto;aspect-ratio:1;border:1px solid #9fae9366;border-radius:8px}
+#map-caption{padding:9px 2px 2px;color:#d4d7cf;font-size:10px;letter-spacing:.045em}
+#golf{top:14px;width:min(340px,63vw);padding:11px 15px;border-top:2px solid #ff9350;text-align:left}
+.golf-title{display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.14em;color:#ffb585;font-weight:800}
+#golf-round{font-size:12px;color:#faf3e6;letter-spacing:normal}
+#golf-score{font-size:18px;font-weight:750;margin:4px 0}
+#golf-results,#golf-hint{font-size:12px;color:#cbd2c8}
+#golf-power{appearance:none;display:block;width:100%;height:8px;border:0;border-radius:99px;overflow:hidden;margin:8px 0}
+#golf-power::-webkit-progress-bar{background:#393b32}
+#golf-power::-webkit-progress-value{background:linear-gradient(90deg,#ffbc73,#ff7044)}
+summary{cursor:pointer;color:#d4d7cf;padding:7px 0} #panel details{border-top:1px solid #ffffff25;margin-top:8px}
+#build-book{position:fixed;inset:0;display:grid;place-items:center;z-index:5;background:radial-gradient(ellipse at center,#14141218,#0b100fde);perspective:1200px;padding:24px 12px 38px}
+.book-cover{position:relative;display:grid;grid-template-columns: minmax(180px,.8fr) minmax(260px,1.2fr);width:min(820px,94vw);max-height:calc(100vh - 74px);padding:11px 12px 13px;background:#58412d;border:1px solid #856446;border-radius:20px 17px 18px 22px;box-shadow:0 20px 68px #000b;animation:raise-book 240ms cubic-bezier(.15,.7,.25,1) both}
+@keyframes raise-book{from{transform:translateY(60vh) rotateX(-19deg);opacity:.2}to{transform:translateY(0) rotateX(0);opacity:1}}
+.book-leaf{min-height:0;min-width:0;padding:20px 24px;color:#403329;background:#eee3c5;background-image:repeating-linear-gradient(0deg,#7a512808 0 1px,transparent 1px 5px);overflow:auto;font-family:Georgia,serif}
+.book-index{border-radius:8px 1px 1px 10px;display:flex;flex-direction:column;gap:14px;box-shadow:inset -23px 0 36px -29px #432c21}
+.book-index header{font-size:13px;letter-spacing:.15em;font-weight:700;color:#704729}
+.book-detail{border-radius:1px 8px 10px 1px;box-shadow:inset 22px 0 30px -28px #432c21}
+.book-heading,.book-tabs,.book-pagination,.book-actions{display:flex;gap:7px;align-items:center}
+.book-heading,.book-pagination{justify-content:space-between}
+.book-heading h2{margin:0;font:700 clamp(25px,4.4vw,47px)/1 Georgia,serif;text-transform:capitalize}
+.book-leaf button,.book-leaf select{background:#e5d4af;color:#493623;border:1px solid #9a7e58;border-radius:4px;padding:7px 9px}
+.book-leaf button:hover,.book-leaf button:focus-visible,.book-leaf button[aria-pressed=true]{background:#c9ab7a;border-color:#785538;color:#281b11}
+.book-library{overflow:auto;display:grid;align-content:start;gap:4px;min-height:80px;flex:1}
+.book-leaf button[data-book=choose]{background:#78452e;color:#fff4d8;border-color:#673820;font-weight:700}
+.book-detail canvas{width:100%;height:auto;max-height:28vh;object-fit:contain;background:#aa885414;border-block:1px solid #94734d57;margin:10px 0}
+.book-detail strong,.book-detail p{display:block;font-size:14px;margin:6px 0 10px}
+.book-detail label{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.book-pagination{margin-top:13px;border-top:1px solid #94734d57;padding-top:8px;color:#725539}
+.book-grip{position:absolute;bottom:-24px;width:62px;height:63px;background:linear-gradient(145deg,#c29472,#8f614a);border:1px solid #734c39;border-radius:38% 38% 44% 46%;pointer-events:none;box-shadow:0 7px 11px #0005}
+.book-grip.left{left:-10px;transform:rotate(22deg)}.book-grip.right{right:-10px;transform:rotate(-22deg)}
+@media(max-height:690px){.book-leaf{padding:10px 15px}.book-cover{max-height:calc(100vh - 38px)}.book-detail canvas{max-height:23vh}.book-detail p{margin:5px 0}}
+@media(prefers-reduced-motion:reduce){.book-cover{animation:none}}

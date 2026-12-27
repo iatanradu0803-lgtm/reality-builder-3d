@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reality Builder 3D</title><link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/","rapier":"/node_modules/@dimforge/rapier3d-compat/rapier.mjs"}}</script>
+<body><main id="world" aria-label="Proprietate 3D"></main>
+<section id="menu"><div class="eyebrow">PROTOTIP JUCABIL · V1.0</div><h1>REALITY<br>BUILDER <em>3D</em></h1>
+<nav><button id="demo" class="accent">Lume demonstrativă</button><button id="continue">Continuă proiectul</button><button id="new">Proprietate nouă</button><button id="import">Importă proprietate</button><button id="settings">Setări</button><button id="tutorial">Tutorial</button><button id="exit">Ieșire</button></nav>
+<p id="boot" role="status">Se încarcă motorul 3D…</p></section>
+<div id="hud" hidden><button id="open-menu" aria-label="Deschide meniul jocului">☰ <span>Meniu</span></button><div id="map-shell"><canvas id="map" width="320" height="320" aria-label="Minimapa proprietății"></canvas><div id="map-caption" hidden>MINIMAPĂ · M pentru închidere</div></div>
+<div id="clock" hidden></div><div id="stats" hidden></div><div id="status" role="status"></div>
+<div id="aim" hidden>+</div><div id="golf" hidden><div class="golf-title">MINIGOLF <span id="golf-round"></span></div><div id="golf-score"></div><div id="golf-results" hidden></div><progress id="golf-power" max="100" value="0" aria-label="Puterea loviturii"></progress><div id="golf-hint"></div></div><div id="perf" hidden></div>
+<div id="build-hint" hidden></div>
+</div><aside id="panel" hidden></aside>
+<section id="build-book" hidden role="dialog" aria-modal="true" aria-label="Cartea de construcție">
+ <div class="book-cover"><div class="book-leaf book-index">
+  <header>CARNET DE ȘANTIER</header>
+  <div class="book-tabs"><button data-section="plans">Planuri</button><button data-section="parts">Piese</button><button data-section="extras">Obiecte</button></div>
+  <div data-book="library" class="book-library"></div><button data-book="stop">Ieși din construcție</button>
+ </div><div class="book-leaf book-detail">
+  <div class="book-heading"><h2 data-book="title"></h2><button data-book="close" aria-label="Închide cartea">×</button></div>
+  <canvas data-book="drawing" width="360" height="232" aria-label="Ilustrația piesei sau a structurii"></canvas>
+  <strong data-book="material-note"></strong><p data-book="copy"></p>
+  <p data-book="sequence">Fundații → podea → stâlpi → grinzi → pereți → acoperiș</p>
+  <label data-book="material">Finisaj <select data-book="finish"></select></label>
+  <div class="book-actions"><button data-book="choose"></button><button data-book="new" hidden>Magazie nouă</button></div>
+  <div class="book-pagination"><button data-book="prev" aria-label="Pagina anterioară">←</button><span data-book="pages"></span><button data-book="next" aria-label="Pagina următoare">→</button></div>
+ </div><span class="book-grip left"></span><span class="book-grip right"></span></div>
+</section><input id="file" type="file" hidden>
+<script type="module" src="/game.mjs"></script></body></html>

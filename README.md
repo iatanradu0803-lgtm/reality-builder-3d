@@ -1,6 +1,55 @@
 # Reality Builder 3D · V1.0
 
-[Română](#română) · [English](#english)
+[English](#english) · [Română](#română)
+
+## English
+
+Reality Builder 3D is a Windows prototype with an in-game interface in Romanian. Explore and edit the 50 × 40 m demo property, build a shed piece by piece, or play three holes of minigolf.
+
+### Getting started
+
+1. Download the Windows x64 portable archive from [Releases](../../releases), extract it, and open **Reality Builder 3D.exe**. Keep the executable and its supporting files together. The original local installation also has a **PORNESTE** shortcut.
+2. Select **Lume demonstrativă** (Demo world). You start in first person with mouse look enabled. Move with **WASD**.
+3. Press **B** for the construction book, **M** for the minimap, or **Esc** for the side menu. The menu provides camera, environment, simulation, save, and settings options.
+4. In minigolf, aim with the mouse, hold the left mouse button to charge the shot, then release to hit the ball. The score is tracked per hole.
+5. Press **Ctrl+S** to save. On the next launch, select **Continuă proiectul** (Continue project). From the pause menu, you can export the project, an SVG floor plan, or the cost list. Close the window or select **Ieșire** (Exit) to quit.
+
+### Build the shed
+
+Press **B**, open **Planuri** (Plans), and select **Magazie** (Shed). Aim at clear ground, rotate the footprint with **R** if needed, and left-click to anchor it. Aim at each highlighted piece and click to mount it. Materials are unlimited in the demo. Switch between first and third person from **Esc → Cameră** (Camera) while building.
+
+For free building, choose a piece and finish under **B → Piese** (Parts), then place it in the world. Aim at a mounted piece and press **F** to remove it. If other pieces depend on it, the game tells you which ones to remove first. **Ctrl+Z** undoes an edit.
+
+Minigolf props are under **B → Obiecte** (Objects). While building, use **Esc → Unelte de editare** (Editing tools) to change advanced settings such as the hole number assigned to a selected piece.
+
+For custom models, select **Importă proprietate** (Import property) and choose a self-contained GLB file up to 2.5 MB. Desktop saves are stored locally in the `Date locale` folder next to the executable. Export a project as JSON to transfer it to another computer or migrate from the browser prototype.
+
+The portable build runs offline. Google Maps and OpenStreetMap links open your default browser when selected. Rebuilding from source requires Node.js and internet access to install dependencies. There are no mandatory paid services.
+
+### Published state
+
+This repository is a snapshot of the V1.0 prototype. It includes demo exploration, the illustrated construction book, the guided 19-piece shed, free building, minigolf, simple visitors, local saves, and GLB import. Photogrammetry, terrain editing, KML/KMZ import, and advanced simulation are unimplemented.
+
+| Files | Purpose |
+| --- | --- |
+| `game.mjs`, `world.mjs`, `model.mjs` | Game loop, procedural scene, and project model |
+| `construction.mjs`, `book.mjs` | Piece-by-piece assembly and illustrated construction book |
+| `index.html`, `style.css` | Game interface |
+| `desktop.cjs`, `desktop-preload.cjs`, `build-desktop.mjs` | Electron app and Windows packaging |
+| `PORNESTE.bat`, `INSTALARE.bat`, `DIAGNOSTIC.bat` | Launcher, dependency setup, and diagnostics |
+| `package.json`, `package-lock.json` | npm dependencies and pinned versions |
+| `server.mjs` and test files | Development server, unit tests, Edge tests, and Windows executable tests |
+| `create-icon.ps1`, `reality-builder.ico`, PNG files | App icon and screenshots |
+| `LICENSES.md` and included license texts | Third-party library and asset notices |
+| `AGENTS.md`, `CHANGELOG.md`, `PROJECT_STATE.md`, `RESEARCH.md`, `TEST_REPORT.md` | Contributor context, technical decisions, limitations, and measured results |
+
+### Build and test on Windows
+
+Run `npm ci`, then `node build-desktop.mjs`. The output is placed in `Aplicatie Windows`. Run `node --test model.test.mjs` for unit tests and `node desktop-test.mjs` to test the packaged executable. npm installs dependencies locally, and personal saves stay on the user's computer.
+
+See the [project status](PROJECT_STATE.md), [research notes](RESEARCH.md), and [test report](TEST_REPORT.md). These documents are available in English and Romanian.
+
+---
 
 ## Română
 
@@ -53,52 +102,3 @@ Acest repository conține starea prototipului V1.0. Include explorarea propriet�
 Arhiva portabilă se descarcă din [Releases](../../releases). Extrage tot folderul și deschide Reality Builder 3D.exe. Scurtătura locală PORNESTE.lnk depinde de calea de instalare. PORNESTE.bat este inclus în surse.
 
 Dezvoltarea pornește cu npm ci, apoi node build-desktop.mjs. În continuare poți rula node --test model.test.mjs și node desktop-test.mjs. Modulele npm și cache-ul se generează local. Profilurile și salvările personale sunt păstrate pe calculatorul utilizatorului.
-
----
-
-## English
-
-Reality Builder 3D is a Windows prototype with an in-game interface in Romanian. Explore and edit the 50 × 40 m demo property, build a shed piece by piece, or play three holes of minigolf.
-
-### Getting started
-
-1. Download the Windows x64 portable archive from [Releases](../../releases), extract it, and open **Reality Builder 3D.exe**. Keep the executable and its supporting files together. The original local installation also has a **PORNESTE** shortcut.
-2. Select **Lume demonstrativă** (Demo world). You start in first person with mouse look enabled. Move with **WASD**.
-3. Press **B** for the construction book, **M** for the minimap, or **Esc** for the side menu. The menu provides camera, environment, simulation, save, and settings options.
-4. In minigolf, aim with the mouse, hold the left mouse button to charge the shot, then release to hit the ball. The score is tracked per hole.
-5. Press **Ctrl+S** to save. On the next launch, select **Continuă proiectul** (Continue project). From the pause menu, you can export the project, an SVG floor plan, or the cost list. Close the window or select **Ieșire** (Exit) to quit.
-
-### Build the shed
-
-Press **B**, open **Planuri** (Plans), and select **Magazie** (Shed). Aim at clear ground, rotate the footprint with **R** if needed, and left-click to anchor it. Aim at each highlighted piece and click to mount it. Materials are unlimited in the demo. Switch between first and third person from **Esc → Cameră** (Camera) while building.
-
-For free building, choose a piece and finish under **B → Piese** (Parts), then place it in the world. Aim at a mounted piece and press **F** to remove it. If other pieces depend on it, the game tells you which ones to remove first. **Ctrl+Z** undoes an edit.
-
-Minigolf props are under **B → Obiecte** (Objects). While building, use **Esc → Unelte de editare** (Editing tools) to change advanced settings such as the hole number assigned to a selected piece.
-
-For custom models, select **Importă proprietate** (Import property) and choose a self-contained GLB file up to 2.5 MB. Desktop saves are stored locally in the `Date locale` folder next to the executable. Export a project as JSON to transfer it to another computer or migrate from the browser prototype.
-
-The portable build runs offline. Google Maps and OpenStreetMap links open your default browser when selected. Rebuilding from source requires Node.js and internet access to install dependencies. There are no mandatory paid services.
-
-### Published state
-
-This repository is a snapshot of the V1.0 prototype. It includes demo exploration, the illustrated construction book, the guided 19-piece shed, free building, minigolf, simple visitors, local saves, and GLB import. Photogrammetry, terrain editing, KML/KMZ import, and advanced simulation are unimplemented.
-
-| Files | Purpose |
-| --- | --- |
-| `game.mjs`, `world.mjs`, `model.mjs` | Game loop, procedural scene, and project model |
-| `construction.mjs`, `book.mjs` | Piece-by-piece assembly and illustrated construction book |
-| `index.html`, `style.css` | Game interface |
-| `desktop.cjs`, `desktop-preload.cjs`, `build-desktop.mjs` | Electron app and Windows packaging |
-| `PORNESTE.bat`, `INSTALARE.bat`, `DIAGNOSTIC.bat` | Launcher, dependency setup, and diagnostics |
-| `package.json`, `package-lock.json` | npm dependencies and pinned versions |
-| `server.mjs` and test files | Development server, unit tests, Edge tests, and Windows executable tests |
-| `create-icon.ps1`, `reality-builder.ico`, PNG files | App icon and screenshots |
-| `LICENSES.md` and included license texts | Third-party library and asset notices |
-| `AGENTS.md`, `CHANGELOG.md`, `PROJECT_STATE.md`, `RESEARCH.md`, `TEST_REPORT.md` | Contributor context, technical decisions, limitations, and measured results |
-
-### Build and test on Windows
-
-Run `npm ci`, then `node build-desktop.mjs`. The output is placed in `Aplicatie Windows`. Run `node --test model.test.mjs` for unit tests and `node desktop-test.mjs` to test the packaged executable. npm installs dependencies locally, and personal saves stay on the user's computer.
-
-See the [project status](PROJECT_STATE.md), [research notes](RESEARCH.md), and [test report](TEST_REPORT.md). These supporting documents are in Romanian.

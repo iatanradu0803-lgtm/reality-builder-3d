@@ -1,4 +1,40 @@
-# Cercetare și alegerea arhitecturii
+# Cercetare și alegerea arhitecturii / Research and architecture decisions
+
+[English](#english) · [Română](#română)
+
+## English
+
+The GitHub projects below were compared by subsystem, license, and integration cost. Driver and GPU compatibility require hardware testing. This is a snapshot of the evaluation. The prototype bundles Three.js and Rapier. Other candidates remain references.
+
+| Candidate | Source license | Features and integration trade-offs |
+| --- | --- | --- |
+| [Pascal Editor](https://github.com/pascalorg/editor) | MIT for code packages, separate asset terms | WebGPU architectural editor using React Three Fiber. Useful as a scene and layer reference. Adapting the game flow and checking bundled assets would take time. |
+| [Three.js](https://github.com/mrdoob/three.js) | MIT | Rendering, cameras, shadows, raycasting, and GLTFLoader. Selected for WebGL2 rendering. The app supplies its own editor and simulation loop. Instancing and fewer draw calls remain relevant. |
+| [Godot](https://github.com/godotengine/godot) | MIT | Full engine with physics, animation, navigation, a Compatibility renderer, and Windows export. Requires editor, export templates, and a separate pipeline. |
+| [CesiumJS](https://github.com/CesiumGS/cesium) | Apache-2.0 | Globe, 3D Tiles, and geographic coordinates. Useful for GIS. Provider data has separate terms and a globe exceeds the initial parcel scope. |
+| [Meshroom](https://github.com/alicevision/Meshroom) | MPL-2.0 | AliceVision-based reconstruction. Dense steps may require CUDA, compatible drivers and VRAM, and testing with real image sets. |
+| [COLMAP](https://github.com/colmap/colmap) | BSD-3-Clause, with separately licensed dependencies | SfM/MVS, camera recovery, and point clouds. Some steps support CPU processing. Dense reconstruction calls for GPU, memory, and calibration tests. |
+| [OpenDroneMap](https://github.com/OpenDroneMap/ODM) | AGPL-3.0 | Drone imagery, DEM, orthophotos, and meshes. Docker and optional GPU support increase installation cost. Review license obligations before integration. |
+| [Rapier](https://github.com/dimforge/rapier) | Apache-2.0 | Rigid bodies, CCD, shape casts, and character controls via Rust and WASM. Selected for local physics. The app is responsible for collider design and ball tuning. |
+| [React Three Fiber](https://github.com/pmndrs/react-three-fiber) | MIT | Declarative Three.js rendering in React. The prototype uses direct DOM and game input, so it avoids an additional UI dependency. |
+| [Drei](https://github.com/pmndrs/drei) | MIT | Helpers for cameras, loading, and React Three Fiber components. The current camera and import implementation does not depend on it. |
+| [OpenCV](https://github.com/opencv/opencv) | Apache-2.0 for current versions | Blur checks, features, camera estimation, and frame processing. Useful for filtering in a future local pipeline. |
+| [Blender](https://github.com/blender/blender) | GPL-3.0-or-later | External modeling, mesh reduction, rigging, materials, and glTF conversion. Automation would require a pinned version and an add-on license review. |
+
+V1 uses one renderer with **Three.js and Rapier**. Both are loaded locally through JavaScript and WASM. Godot remains a desktop-engine candidate, and Pascal Editor remains a design reference for scenes and layers.
+
+### Complementary components
+
+- Leaflet (BSD-2-Clause) can display 2D maps and MapLibre GL JS (BSD-3-Clause) can display vector maps. Data provider terms apply separately. Bulk offline downloading is prohibited on the standard OpenStreetMap tile server. [Leaflet](https://github.com/Leaflet/Leaflet) · [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js) · [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/)
+- OpenAerialMap provides aerial images with variable coverage and dataset-specific terms. Copernicus DEM can provide regional elevation context. User-supplied georeferenced media can be processed locally. [OpenAerialMap](https://openaerialmap.org/) · [Copernicus DEM](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM)
+- Google Maps URLs provide search links. KML is a candidate for exchanging boundaries and opening them in Google Earth. [Google Maps URLs](https://developers.google.com/maps/documentation/urls/get-started) · [KML documentation](https://developers.google.com/kml/documentation/)
+- FFmpeg can extract frames under LGPL or GPL depending on the build. OpenCV can filter frames before COLMAP, and GLB provides a handoff to the simulator. [FFmpeg](https://github.com/FFmpeg/FFmpeg)
+- Recast Navigation JS, MeshWalk, and SunCalc are candidates for navigation, character control, and solar position. The prototype reuses Rapier collisions between exploration and minigolf. [Recast Navigation JS](https://github.com/isaac-mason/recast-navigation-js) · [MeshWalk](https://github.com/yomotsu/meshwalk) · [SunCalc](https://github.com/mourner/suncalc)
+- The prototype uses its own procedural models and materials. Check each asset's license before adding it. [Poly Haven](https://polyhaven.com/license) · [ambientCG](https://docs.ambientcg.com/license/) · [Kenney](https://kenney.nl/assets) · [Quaternius](https://quaternius.com/)
+
+---
+
+## Română
 
 Am comparat proiectele pe GitHub după subsistem, licență și cost de integrare. Compatibilitatea cu placa video țintă necesită verificare pe hardware. Activitatea upstream și licențele se pot schimba. Niciun candidat suplimentar din tabel nu este distribuit cu prototipul.
 
@@ -19,7 +55,7 @@ Am comparat proiectele pe GitHub după subsistem, licență și cost de integrar
 
 Pentru V1 am ales **Three.js + Rapier**, cu un singur renderer. Motorul folosește module JavaScript și WASM din două pachete locale. Licențele MIT și Apache-2.0 permit redistribuția comercială în condițiile lor. Pentru candidatul Godot, rendererul Compatibility și formatul executabil Windows devin relevante dacă produsul trece la distribuție desktop. Pascal rămâne un reper pentru organizarea scenelor și straturilor.
 
-## Componente complementare
+### Componente complementare
 
 - [Leaflet](https://github.com/Leaflet/Leaflet) (BSD-2-Clause) pentru hartă 2D simplă, [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js) (BSD-3-Clause) pentru hărți vectoriale. Furnizorul datelor se licențiază separat. [Politica de dale OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/) interzice predescărcarea în masă pentru offline de pe serverul standard.
 - [OpenAerialMap](https://openaerialmap.org/) pentru imagini aeriene, cu acoperire variabilă și verificarea licenței fiecărui set. [Copernicus DEM](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) poate furniza context de relief regional. Media georeferențiată proprie poate fi interpretată local.
